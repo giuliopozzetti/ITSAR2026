@@ -13,12 +13,18 @@ public class HealthBarUI : MonoBehaviour
         myHealth = GetComponentInParent<Health>();
     }
 
-    private void OnEnable()
+    private void Start()
     {
         if (myHealth == null) myHealth = Health.playerHealth;
         myHealth.HealthChanged += UpdateBarValues;
 
         UpdateBarValues(myHealth.Current, myHealth.Max);
+    }
+
+    private void OnEnable()
+    {
+        
+
     }
 
     private void OnDisable()
